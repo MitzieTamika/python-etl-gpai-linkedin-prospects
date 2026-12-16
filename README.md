@@ -1,191 +1,135 @@
-# Capstone Project Overview
+# LinkedIn Prospect Intelligence & Sales Conversion Analysis
 
-## 1. Project Objective
+## About the Project
 
-The project integrates LinkedIn outreach, connection, messaging, meeting
-and commercial outcome data to provide a consolidated view of the
-prospect journey. The objective is to measure progression through the
-sales funnel, identify where prospects drop off, and examine outreach,
-engagement and company characteristics associated with commercial
-outcomes.
+This Riipen capstone project focused on helping a business understand
+how LinkedIn prospects move through its business development funnel and
+which outreach, engagement and company characteristics are associated
+with commercial outcomes.
 
-The final analytical dataset, `prospect_summary.csv`, is designed to
-contain one row per invited prospect.
+The project brought together data from LinkedIn invitations,
+connections, messages, meetings and qualified commercial opportunities.
+The team used a descriptive analytics approach to clean and integrate
+the data, build a consolidated prospect-level dataset, and develop Power
+BI dashboards to examine funnel conversion, messaging activity,
+sentiment, keywords, meeting outcomes and company segments.
 
-## 2. Data Architecture
+The objective was to identify funnel drop-off points and provide
+evidence-based recommendations to improve prospect targeting and
+outreach effectiveness. Client and company identifiers should be kept
+anonymized in any public version of this repository.
 
-The project uses the following source datasets:
+## Your Role
 
-  -----------------------------------------------------------------------
-  Source dataset          Source grain            Purpose
-  ----------------------- ----------------------- -----------------------
-  Invitations             One row per invitation  Identifies outgoing
-                                                  invitations sent by the
-                                                  designated outreach
-                                                  individual during the
-                                                  project date range.
+My contributions included:
 
-  Connections             One row per connection  Provides prospect
-                                                  profile details,
-                                                  including LinkedIn URL,
-                                                  name, email, company,
-                                                  position and connection
-                                                  date.
+-   Coordinating project activities and helping keep the team aligned on
+    deliverables and analytical priorities.
+-   Working on the Python data preparation and ETL workflow, including
+    cleaning, standardizing, transforming and joining the source
+    datasets.
+-   Developing prospect-level metrics by integrating invitation,
+    connection, message, meeting and commercial outcome records.
+-   Supporting message analysis, including sentiment scoring and keyword
+    extraction.
+-   Contributing to the analysis and interpretation of funnel
+    performance, prospect engagement and company characteristics.
+-   Supporting the development and review of Power BI reporting and
+    dashboard insights.
+-   Built a conceptual ER DB Model for storing and querying prospect information in future iteration.
 
-  Messages                One row per original    Provides message
-                          message                 sender, recipient,
-                                                  date, subject and
-                                                  content for engagement
-                                                  analysis.
+## Key Skills & Tools
 
-  Meetings attended       One row per meeting     Provides attended
-                          event                   meeting records and
-                                                  related invitee and
-                                                  event details.
+-   **Python:** Pandas, data cleaning, ETL, data transformation,
+    merging, aggregation and feature engineering.
+-   **Exploratory Data Analysis (EDA):** Data profiling, descriptive
+    statistics, identifying patterns and interpreting data limitations.
+-   **Text Analytics:** TextBlob sentiment polarity and KeyBERT keyword
+    extraction.
+-   **Power BI:** Data modelling, Power Query, DAX measures and
+    calculated columns, dashboarding and data visualization.
+-   **Data Integration:** Joining datasets using LinkedIn profile URLs
+    and other matching fields; handling one-to-many relationships and
+    record deduplication.
+-   **Data Quality:** Standardization, validation, missing-value
+    handling, duplicate checks and meeting-match confidence.
+-   **Business Analysis:** Sales funnel analysis, conversion rates,
+    engagement metrics, segmentation and translating findings into
+    recommendations.
+-   **Excel:** Source data inspection and review.
 
-  Meetings canceled,      One row per meeting     Provides other meeting
-  rescheduled or no-show  event                   outcomes and related
-                                                  event details.
+SQL was identified as a potential technology for a future centralized
+database; database implementation was outside the scope of this project.
 
-  Qualified commercial    One row per             Provides qualification,
-  outcomes                commercially tracked    proposal stage,
-                          prospect                proposal sent, deal
-                                                  status and commercial
-                                                  outcome information.
-  -----------------------------------------------------------------------
+## Project Highlights
 
-The processing pipeline produces supporting prospect-, message- and
-meeting-level datasets before consolidating the prospect-level metrics
-into `prospect_summary.csv`.
+-   **Consolidated fragmented data sources:** Integrated invitation,
+    connection, message, meeting and commercial outcome records into a
+    prospect-level analytical dataset, with one row per invited prospect
+    in the final summary.
+-   **Built a prospect engagement pipeline:** Derived measures such as
+    invitation counts, connection timing, first message and reply
+    timing, follow-up activity and message volume.
+-   **Analysed the sales funnel:** Identified the largest drop-off
+    between prospect replies and booked meetings, highlighting an
+    opportunity to improve follow-up and meeting conversion.
+-   **Applied text analytics:** Used sentiment polarity and keyword
+    extraction to explore communication tone and recurring themes in
+    prospect messages.
+-   **Identified engagement patterns:** Found higher messaging activity
+    among Heads of Growth and Strategy, and a higher average
+    first-message word count among prospects associated with WON deals.
+    These are observed associations, not evidence of causation.
 
-## 3. ETL and Joining Strategy
+## How to Navigate the Repo
 
-### 3.1 Invitation and connection processing
+The repository is organized into the following areas:
 
--   Filter invitation records to outgoing invitations sent by the
-    designated outreach individual within the project date range.
--   Exclude invitation records without a usable invitee LinkedIn profile
-    URL.
--   Derive invitation-note features, including whether a note was
-    included and its character and word counts.
--   Group invitations by invitee LinkedIn profile URL to calculate the
-    number of invitations and the earliest invitation date.
--   Prepare the Connections dataset as a LinkedIn URL lookup and remove
-    exact duplicate rows.
--   LEFT JOIN the invitation summary to Connections using the invitee
-    LinkedIn URL and connection profile URL.
--   Derive connection acceptance and time-to-connect measures where the
-    required dates are available.
+``` text
+.
+├── data-in/
+│   ├── Source CSV files and qualified opportunities workbook
+│   ├── Sample datasets / sample workbook
+│   └── README.txt
+├── data-out/
+│   └── Processed datasets and analytical outputs
+├── ERD/
+│   └── ERD Diagram
+├── Power BI/
+│   └── Power BI report and dashboard files
+├── JoiningLogic.ipynb
+├── .gitignore
+└── README.md
+```
 
-Output: `prospects.csv` --- one row per invited prospect.
+-   **`JoiningLogic.ipynb`** --- Python notebook containing the data
+    preparation, joining and transformation workflow.
+-   **`data-in/`** --- Input datasets used by the project, including
+    invitations, connections, messages, meeting exports and qualified
+    commercial opportunities. Sample files are also included.
+-   **`data-out/`** --- Processed datasets and outputs generated by the
+    ETL workflow for downstream analysis.
+-   **`Power BI/`** --- Power BI project/report files used for data
+    modelling, measures and dashboard visualizations.
+-   **`README.md`** --- Project overview, contributions, skills,
+    highlights and repository guide.
 
-### 3.2 Message processing
+Start with the notebook to follow how the source datasets are prepared
+and combined. Then review the processed outputs in `data-out/` and the
+Power BI reports in `Power BI/` to see how the integrated data supports
+the analysis.
 
--   Split messages with multiple recipient profile URLs into individual
-    recipient associations.
--   Identify outgoing messages using the designated outreach
-    individual's profile URL as the sender.
--   Identify incoming messages where the designated outreach
-    individual's profile URL appears as a recipient.
--   Associate each message with the relevant prospect LinkedIn URL.
--   INNER JOIN message associations to the invited-prospect population
-    so that only invited prospects are included.
--   Retain message-level records for detailed analysis.
--   Filter to messages on or after the prospect's connection date for
-    post-connection engagement analysis.
--   Aggregate message activity by prospect, including first outgoing
-    message, first prospect reply, time to first reply, follow-up count
-    and incoming/outgoing message counts.
+## Privacy / Client Note
 
-Outputs: - `prospect_messages_exploded.csv` --- message-to-prospect
-detail. - `prospect_messages_summary.csv` --- aggregated message metrics
-by prospect.
+The project used LinkedIn outreach and commercial information supplied
+for the Riipen engagement. These records may contain personal and
+commercially sensitive information. Original client data, personal
+identifiers and confidential business details should not be committed to
+a public repository.
 
-### 3.3 Meeting processing
-
--   Combine the attended meeting export with the canceled, rescheduled
-    and no-show export.
--   Standardize meeting identifiers and date fields.
--   Derive booking, attendance, cancellation and no-show indicators.
--   Identify event IDs appearing in both exports and flag them as
-    possible rebooks.
--   Deduplicate meeting records by meeting ID, retaining the preferred
-    source record.
--   Match meetings to prospects using exact email address first. Where
-    email matching is unavailable, use exact first and last name only
-    when the full name uniquely identifies one prospect.
--   Retain unmatched meeting records for review rather than forcing an
-    uncertain match.
--   Aggregate matched meeting activity by prospect before joining it to
-    the prospect-level dataset.
-
-Outputs: - `meetings_matched.csv` --- one row per deduplicated meeting,
-including match method and certainty. - `prospect_meetings_summary.csv`
---- meeting metrics aggregated by prospect.
-
-### 3.4 Commercial outcome processing
-
--   Load the qualified commercial outcome records.
--   Standardize the manually researched LinkedIn profile URL.
--   Separate records with missing LinkedIn URLs for manual review.
--   Validate that usable LinkedIn URLs are unique before matching.
--   LEFT JOIN commercial outcome fields to the prospect-level dataset
-    using LinkedIn URL.
-
-Commercial fields include qualification, proposal stage reached,
-proposal sent, current deal status, primary lost/hold reason and highest
-commercial stage.
-
-### 3.5 Final consolidation
-
-The final `prospect_summary.csv` is created by enriching the prospect
-master with aggregated message metrics, meeting metrics and commercial
-outcome fields. Each supporting branch is aggregated to prospect level
-before joining. LEFT JOINs preserve the invited-prospect population even
-when a prospect has no recorded message, matched meeting or commercial
-outcome.
-
-## 4. Data Modelling Principles
-
--   **Final grain:** one row per invited prospect in
-    `prospect_summary.csv`.
--   **Primary prospect key:** LinkedIn profile URL wherever available.
--   **Preserve the prospect population:** use LEFT JOINs when adding
-    connection, message, meeting and commercial information to the
-    prospect master.
--   **Avoid row multiplication:** aggregate one-to-many message and
-    meeting records to prospect level before joining them to the final
-    summary.
--   **Use controlled meeting matching:** match by exact email first,
-    then by a unique exact full name; retain ambiguous or unmatched
-    records for review.
--   **Distinguish missing from zero:** zero indicates that an applicable
-    activity count is zero; missing indicates that a value is
-    unavailable or not applicable.
--   **Interpret derived indicators carefully:** a possible rebook flag
-    based on an event ID appearing in both exports is a proxy and does
-    not independently confirm that a meeting was rebooked.
--   **Interpret sentiment appropriately:** message sentiment polarity
-    describes textual tone and should not be treated as a direct measure
-    of buying intent or likelihood to convert.
-
-## 5. Final Prospect Funnel
-
-The consolidated dataset supports analysis of prospect progression
-through the available stages of the business development funnel:
-
-1.  Invitation sent
-2.  Connection accepted
-3.  Message sent
-4.  Prospect reply received
-5.  Follow-up activity
-6.  Meeting booked
-7.  Meeting attended, canceled or marked as no-show
-8.  Commercial qualification and proposal progress
-9.  Deal outcome, where available
-
-Not every prospect has a record at every stage. The funnel should
-therefore be interpreted using the available source records and the
-matching rules described above. The analysis is descriptive: observed
-relationships and patterns do not establish that a particular outreach
-activity or company characteristic caused a commercial outcome.
+Any sample datasets included for demonstration have been replaced with
+synthetic data. Synthetic samples are illustrative and do not represent
+actual prospects, companies, meetings or commercial outcomes. Before
+publishing, verify that `data-in/`, `data-out/`, notebook outputs and
+Power BI files contain no original client records, personal identifiers
+or confidential information.
